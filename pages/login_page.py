@@ -1,19 +1,25 @@
-"""登录页页面对象"""
+"""登录页"""
 from selenium.webdriver.common.by import By
 
 from common.base_page import BasePage
 
 
 class LoginPage(BasePage):
-    USERNAME = (By.ID, "user-name")
-    PASSWORD = (By.ID, "password")
-    LOGIN_BTN = (By.ID, "login-button")
-    ERROR_MSG = (By.CSS_SELECTOR, "h3[data-test='error']")
+    EMAIL = (By.CSS_SELECTOR, '[data-testid="login_email_input"]')
+    PASSWORD = (By.CSS_SELECTOR, '[data-testid="login_password_input"]')
+    SUBMIT = (By.CSS_SELECTOR, '[data-testid="login_submit_btn"]')
+    TITLE = (By.CSS_SELECTOR, '[data-page="login"]')
 
-    def login(self, username, password):
-        self.input(self.USERNAME, username)
+    def open(self, base_url):
+        self.driver.get(f"{base_url}/login")
+        self.wait_visible(self.TITLE)
+        return self
+
+    def login(self, email, password):
+        self.input(self.EMAIL, email)
         self.input(self.PASSWORD, password)
-        self.click(self.LOGIN_BTN)
+        self.click(self.SUBMIT)
+        return self
 
-    def get_error(self):
-        return self.get_text(self.ERROR_MSG)
+    def wait_dashboard(self):
+        self.wait_page_ready("dashboard")

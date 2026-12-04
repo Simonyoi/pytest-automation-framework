@@ -1,0 +1,6 @@
+# 种子订单的非法流转组合
+illegal_transitions:
+  - [COMPLETED, PENDING_PAID]
+  - [REFUNDED, PAID]
+  - [PENDING_PAID, SHIPPED]
+  - [PAID, COMPLETED]

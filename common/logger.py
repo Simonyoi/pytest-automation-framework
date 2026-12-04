@@ -1,9 +1,4 @@
-"""日志工具：控制台 + 按天切分的文件日志。
-
-所有模块的 logger 共用一个 handler 组（挂在包级 logger 上），
-避免每个业务 logger 各自打开一份文件句柄导致重复写盘。
-日志级别取自 config/config.yaml 的 log.level。
-"""
+"""控制台 + 按天文件日志。"""
 import logging
 import os
 from datetime import datetime
@@ -12,13 +7,12 @@ from config.read_config import config
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# 包级 logger 名称，业务 logger 都是它的子 logger（pytest_project.api 等）
 ROOT_LOGGER_NAME = "pytest_project"
 _configured = False
 
 
 def _configure_root():
-    """只初始化一次：控制台 + 当天日志文件"""
+    """初始化控制台和文件日志。"""
     global _configured
     if _configured:
         return
@@ -52,12 +46,12 @@ def _configure_root():
 
 
 def _get_level():
-    """从配置读取日志级别，非法值回退 INFO"""
+    
     name = str(config.get("log", "level", default="INFO")).upper()
     return getattr(logging, name, logging.INFO)
 
 
 def get_logger(name="test"):
-    """获取带统一 handler 的业务 logger，如 get_logger("api")"""
+    """返回业务 logger。"""
     _configure_root()
     return logging.getLogger(f"{ROOT_LOGGER_NAME}.{name}")

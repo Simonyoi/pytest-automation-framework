@@ -1,0 +1,14 @@
+# 优惠券校验数据
+invalid_cases:
+  - name: 折扣券面值超上限
+    payload: {code: BADDISC1, type: DISCOUNT, threshold: 0, value: 100, expire_at: "2030-12-31T00:00:00+08:00"}
+    expect_status: 422
+  - name: 折扣券面值为 0
+    payload: {code: BADDISC0, type: DISCOUNT, threshold: 0, value: 0, expire_at: "2030-12-31T00:00:00+08:00"}
+    expect_status: 422
+  - name: 满减券面值不小于门槛
+    payload: {code: BADFULL1, type: FULL_REDUCTION, threshold: 1000, value: 1000, expire_at: "2030-12-31T00:00:00+08:00"}
+    expect_status: 422
+  - name: 编码过短
+    payload: {code: AB, type: FULL_REDUCTION, threshold: 1000, value: 100, expire_at: "2030-12-31T00:00:00+08:00"}
+    expect_status: 422
