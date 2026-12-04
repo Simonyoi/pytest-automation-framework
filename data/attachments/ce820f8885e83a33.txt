@@ -1,0 +1,2 @@
+INFO     pytest_project.api:base_api.py:38 请求 PATCH http://127.0.0.1:8001/api/v1/products/1 | params=None | json={'price': -1}
+INFO     pytest_project.api:base_api.py:52 响应 [422] {"code":422,"message":"参数校验失败","data":{"errors":[{"loc":"body.price","msg":"Input should be greater than 0","type":"greater_than"}]}}

@@ -1,0 +1,2 @@
+2026-12-04 10:01:35 [INFO] pytest_project.web - 启动浏览器 browser=chrome headless=True
+2026-12-04 10:01:36 [INFO] pytest_project.web - 浏览器已关闭

@@ -1,0 +1,2 @@
+INFO     pytest_project.api:base_api.py:38 请求 GET http://127.0.0.1:8001/api/v1/health | params=None | json=None
+INFO     pytest_project.api:base_api.py:52 响应 [200] {"code":0,"message":"ok","data":{"status":"ok","version":"1.1.0","dataset":"fixed"}}

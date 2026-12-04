@@ -1,0 +1,5 @@
+INFO     pytest_project.web:conftest.py:106 启动浏览器 browser=chrome headless=True
+INFO     pytest_project.web:base_page.py:40 输入 ('css selector', '[data-testid="login_email_input"]') -> admin@test.com
+INFO     pytest_project.web:base_page.py:40 输入 ('css selector', '[data-testid="login_password_input"]') -> WrongPass1
+INFO     pytest_project.web:base_page.py:32 点击元素 ('css selector', '[data-testid="login_submit_btn"]')
+INFO     pytest_project.web:conftest.py:122 浏览器已关闭

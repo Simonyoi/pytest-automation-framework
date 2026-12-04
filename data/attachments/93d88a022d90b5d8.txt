@@ -1,0 +1,6 @@
+INFO     pytest_project.api:base_api.py:38 请求 POST http://127.0.0.1:8001/api/v1/categories | params=None | json={'name': '自动化分类14c161', 'sort': 9}
+INFO     pytest_project.api:base_api.py:52 响应 [201] {"code":0,"message":"分类创建成功","data":{"id":4,"name":"自动化分类14c161","parent_id":null,"sort":9,"children":[]}}
+INFO     pytest_project.api:base_api.py:38 请求 PATCH http://127.0.0.1:8001/api/v1/categories/4 | params=None | json={'name': '自动化分类9ef0c5'}
+INFO     pytest_project.api:base_api.py:52 响应 [200] {"code":0,"message":"分类更新成功","data":{"id":4,"name":"自动化分类9ef0c5","parent_id":null,"sort":9,"children":[]}}
+INFO     pytest_project.api:base_api.py:38 请求 DELETE http://127.0.0.1:8001/api/v1/categories/4 | params=None | json=None
+INFO     pytest_project.api:base_api.py:52 响应 [200] {"code":0,"message":"分类删除成功","data":{"id":4,"deleted":true}}

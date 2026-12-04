@@ -1,0 +1,2 @@
+INFO     pytest_project.web:conftest.py:106 启动浏览器 browser=chrome headless=True
+INFO     pytest_project.web:conftest.py:122 浏览器已关闭

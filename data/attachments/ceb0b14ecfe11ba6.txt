@@ -1,0 +1,2 @@
+INFO     pytest_project.api:base_api.py:38 请求 PATCH http://127.0.0.1:8001/api/v1/categories/1 | params=None | json={'parent_id': 1}
+INFO     pytest_project.api:base_api.py:52 响应 [422] {"code":422,"message":"上级分类不合法","data":{"errors":[{"loc":"business","msg":"上级分类不合法","type":"business_rule"}]}}

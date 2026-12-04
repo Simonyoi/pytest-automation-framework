@@ -1,0 +1,6 @@
+2026-12-04 10:00:41 [INFO] pytest_project.api - 请求 POST http://127.0.0.1:8001/api/v1/orders/3/refund | params=None | json={}
+2026-12-04 10:00:41 [INFO] pytest_project.api - 响应 [403] {"code":403,"message":"无权限执行此操作","data":null}
+2026-12-04 10:00:41 [INFO] pytest_project.api - 请求 POST http://127.0.0.1:8001/api/v1/orders/3/refund | params=None | json={'reason': '自动化退款'}
+2026-12-04 10:00:41 [INFO] pytest_project.api - 响应 [200] {"code":0,"message":"退款成功","data":{"id":3,"order_no":"SEED20261204070037003","user_id":3,"user_email":"viewer@test.com","user_nickname":"只读访客","total_amount":51800,"status":"REFUNDED","refund_reason":"自动化退款","created_at":"2026-12-04T07:00:37.841785+00:00","items":[{"id":3,"product_id":8,"product_name":"亚麻休闲衬衫","product_sku":"FASHION-001","quantity":2,"unit_price":25900}]}}
+2026-12-04 10:00:41 [INFO] pytest_project.api - 请求 POST http://127.0.0.1:8001/api/v1/orders/3/refund | params=None | json={}
+2026-12-04 10:00:41 [INFO] pytest_project.api - 响应 [409] {"code":409,"message":"订单已退款，请勿重复操作","data":null}

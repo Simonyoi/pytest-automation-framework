@@ -1,0 +1,16 @@
+2026-12-04 10:01:26 [INFO] pytest_project.web - 启动浏览器 browser=chrome headless=True
+2026-12-04 10:01:27 [INFO] pytest_project.web - 点击元素 ('css selector', '[data-testid="product_add_btn"]')
+2026-12-04 10:01:27 [INFO] pytest_project.web - 输入 ('css selector', '[data-testid="product_name_input"]') -> UI 自动化商品
+2026-12-04 10:01:28 [INFO] pytest_project.web - 输入 ('css selector', '[data-testid="product_sku_input"]') -> UI5120D343
+2026-12-04 10:01:28 [INFO] pytest_project.web - 点击元素 ('css selector', '[data-testid="product_category_select"]')
+2026-12-04 10:01:28 [INFO] pytest_project.web - 点击元素 ('css selector', '[data-testid="cascader_option_1"]')
+2026-12-04 10:01:29 [INFO] pytest_project.web - 输入 ('css selector', '[data-testid="product_price_input"]') -> 12.50
+2026-12-04 10:01:29 [INFO] pytest_project.web - 输入 ('css selector', '[data-testid="product_stock_input"]') -> 3
+2026-12-04 10:01:29 [INFO] pytest_project.web - 点击元素 ('css selector', '[data-testid="product_submit_btn"]')
+2026-12-04 10:01:30 [INFO] pytest_project.api - 请求 GET http://127.0.0.1:8001/api/v1/products | params={'q': 'UI5120D343'} | json=None
+2026-12-04 10:01:30 [INFO] pytest_project.api - 响应 [200] {"code":0,"message":"ok","data":{"items":[{"id":11,"name":"UI 自动化商品","sku":"UI5120D343","category_id":1,"category_name":"数码电子","price":1250,"stock":3,"status":"ON_SALE","image_url":null,"description":null,"created_at":"2026-12-04T10:01:29+00:00"}],"total":1,"page":1,"page_size":10}}
+2026-12-04 10:01:30 [INFO] pytest_project.web - 点击元素 ('css selector', '[data-testid="product_delete_btn_11"]')
+2026-12-04 10:01:30 [INFO] pytest_project.web - 点击元素 ('css selector', '[data-testid="product_delete_confirm_btn_11"]')
+2026-12-04 10:01:31 [INFO] pytest_project.api - 请求 GET http://127.0.0.1:8001/api/v1/products/11 | params=None | json=None
+2026-12-04 10:01:31 [INFO] pytest_project.api - 响应 [404] {"code":404,"message":"商品不存在","data":null}
+2026-12-04 10:01:31 [INFO] pytest_project.web - 浏览器已关闭

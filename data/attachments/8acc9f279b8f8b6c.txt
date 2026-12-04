@@ -1,0 +1,10 @@
+INFO     pytest_project.api:base_api.py:38 请求 POST http://127.0.0.1:8001/api/v1/coupons | params=None | json={'code': 'T8286F517', 'type': 'FULL_REDUCTION', 'threshold': 10000, 'value': 1000, 'expire_at': '2030-12-31T00:00:00+08:00', 'enabled': True}
+INFO     pytest_project.api:base_api.py:52 响应 [201] {"code":0,"message":"优惠券创建成功","data":{"id":3,"code":"T8286F517","type":"FULL_REDUCTION","threshold":10000,"value":1000,"expire_at":"2030-12-30T16:00:00+00:00","enabled":true,"is_expired":false,"usable":true,"created_at":"2026-12-04T10:00:41+00:00"}}
+INFO     pytest_project.api:base_api.py:38 请求 PATCH http://127.0.0.1:8001/api/v1/coupons/3 | params=None | json={'value': 500}
+INFO     pytest_project.api:base_api.py:52 响应 [200] {"code":0,"message":"优惠券更新成功","data":{"id":3,"code":"T8286F517","type":"FULL_REDUCTION","threshold":10000,"value":500,"expire_at":"2030-12-30T16:00:00+00:00","enabled":true,"is_expired":false,"usable":true,"created_at":"2026-12-04T10:00:41+00:00"}}
+INFO     pytest_project.api:base_api.py:38 请求 PATCH http://127.0.0.1:8001/api/v1/coupons/3/status | params=None | json={'enabled': False}
+INFO     pytest_project.api:base_api.py:52 响应 [200] {"code":0,"message":"优惠券状态更新成功","data":{"id":3,"code":"T8286F517","type":"FULL_REDUCTION","threshold":10000,"value":500,"expire_at":"2030-12-30T16:00:00+00:00","enabled":false,"is_expired":false,"usable":false,"created_at":"2026-12-04T10:00:41+00:00"}}
+INFO     pytest_project.api:base_api.py:38 请求 DELETE http://127.0.0.1:8001/api/v1/coupons/3 | params=None | json=None
+INFO     pytest_project.api:base_api.py:52 响应 [200] {"code":0,"message":"优惠券删除成功","data":{"id":3,"deleted":true}}
+INFO     pytest_project.api:base_api.py:38 请求 GET http://127.0.0.1:8001/api/v1/coupons/3 | params=None | json=None
+INFO     pytest_project.api:base_api.py:52 响应 [404] {"code":404,"message":"优惠券不存在","data":null}

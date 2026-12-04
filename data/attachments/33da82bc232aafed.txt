@@ -1,0 +1,4 @@
+INFO     pytest_project.api:base_api.py:38 请求 POST http://127.0.0.1:8001/api/v1/orders | params=None | json={'user_id': 999999, 'items': [{'product_id': 7, 'quantity': 1}]}
+INFO     pytest_project.api:base_api.py:52 响应 [404] {"code":404,"message":"下单用户不存在","data":null}
+INFO     pytest_project.api:base_api.py:38 请求 POST http://127.0.0.1:8001/api/v1/orders | params=None | json={'user_id': 4, 'items': [{'product_id': 7, 'quantity': 1}]}
+INFO     pytest_project.api:base_api.py:52 响应 [403] {"code":403,"message":"下单用户已被禁用","data":null}

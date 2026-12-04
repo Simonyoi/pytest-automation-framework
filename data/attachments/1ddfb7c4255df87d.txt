@@ -1,0 +1,2 @@
+INFO     pytest_project.api:base_api.py:38 请求 POST http://127.0.0.1:8001/api/v1/users/batch-disable | params=None | json={'ids': []}
+INFO     pytest_project.api:base_api.py:52 响应 [422] {"code":422,"message":"参数校验失败","data":{"errors":[{"loc":"body.ids","msg":"List should have at least 1 item after validation, not 0","type":"too_short"}]}}

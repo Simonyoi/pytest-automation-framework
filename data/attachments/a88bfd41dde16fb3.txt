@@ -1,0 +1,2 @@
+INFO     pytest_project.api:base_api.py:38 请求 PATCH http://127.0.0.1:8001/api/v1/users/1/status | params=None | json={'status': 'DISABLED'}
+INFO     pytest_project.api:base_api.py:52 响应 [409] {"code":409,"message":"不能禁用或降级自己的账号","data":null}

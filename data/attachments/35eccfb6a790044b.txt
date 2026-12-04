@@ -1,0 +1,2 @@
+INFO     pytest_project.api:base_api.py:38 请求 POST http://127.0.0.1:8001/api/v1/products | params=None | json={'name': '自动化测试商品', 'sku': 'TF0350F7DF3', 'category_id': 1, 'price': 1999, 'stock': 5}
+INFO     pytest_project.api:base_api.py:52 响应 [403] {"code":403,"message":"无权限执行此操作","data":null}

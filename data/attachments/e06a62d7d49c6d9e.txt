@@ -1,0 +1,5 @@
+2026-12-04 10:01:02 [INFO] pytest_project.web - 启动浏览器 browser=chrome headless=True
+2026-12-04 10:01:03 [INFO] pytest_project.web - 输入 ('css selector', '[data-testid="login_email_input"]') -> admin@test.com
+2026-12-04 10:01:03 [INFO] pytest_project.web - 输入 ('css selector', '[data-testid="login_password_input"]') -> WrongPass1
+2026-12-04 10:01:03 [INFO] pytest_project.web - 点击元素 ('css selector', '[data-testid="login_submit_btn"]')
+2026-12-04 10:01:04 [INFO] pytest_project.web - 浏览器已关闭

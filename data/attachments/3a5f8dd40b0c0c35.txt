@@ -1,0 +1,4 @@
+2026-12-04 10:01:23 [INFO] pytest_project.web - 启动浏览器 browser=chrome headless=True
+2026-12-04 10:01:25 [INFO] pytest_project.web - 点击元素 ('css selector', '[data-testid="product_status_filter"]')
+2026-12-04 10:01:25 [INFO] pytest_project.web - 点击元素 ('css selector', '[data-testid="select_option_OFF_SALE"]')
+2026-12-04 10:01:26 [INFO] pytest_project.web - 浏览器已关闭

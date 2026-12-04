@@ -1,0 +1,2 @@
+INFO     pytest_project.api:base_api.py:38 请求 POST http://127.0.0.1:8001/api/v1/coupons | params=None | json={'code': 'PERM1', 'type': 'FULL_REDUCTION', 'threshold': 100, 'value': 10, 'expire_at': '2030-12-31T00:00:00+08:00'}
+INFO     pytest_project.api:base_api.py:52 响应 [403] {"code":403,"message":"无权限执行此操作","data":null}

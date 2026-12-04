@@ -1,0 +1,2 @@
+INFO     pytest_project.api:base_api.py:38 请求 PATCH http://127.0.0.1:8001/api/v1/orders/1/status | params=None | json={'status': 'SHIPPED'}
+INFO     pytest_project.api:base_api.py:52 响应 [422] {"code":422,"message":"非法的订单状态流转: PENDING_PAID -> SHIPPED","data":{"errors":[{"loc":"business","msg":"非法的订单状态流转: PENDING_PAID -> SHIPPED","type":"business_rule"}]}}

@@ -1,0 +1,2 @@
+INFO     pytest_project.api:base_api.py:38 请求 GET http://127.0.0.1:8001/api/v1/orders | params={'start_date': '2026-12-31', 'end_date': '2026-01-01'} | json=None
+INFO     pytest_project.api:base_api.py:52 响应 [422] {"code":422,"message":"开始日期不能晚于结束日期","data":{"errors":[{"loc":"business","msg":"开始日期不能晚于结束日期","type":"business_rule"}]}}

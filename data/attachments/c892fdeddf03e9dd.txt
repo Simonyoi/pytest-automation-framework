@@ -1,0 +1,4 @@
+INFO     pytest_project.api:base_api.py:38 请求 GET http://127.0.0.1:8001/api/v1/nope | params=None | json=None
+INFO     pytest_project.api:base_api.py:52 响应 [404] {"code":404,"message":"资源不存在","data":null}
+INFO     pytest_project.api:base_api.py:38 请求 PATCH http://127.0.0.1:8001/api/v1/health | params=None | json={}
+INFO     pytest_project.api:base_api.py:52 响应 [405] {"code":405,"message":"请求方法不允许","data":null}

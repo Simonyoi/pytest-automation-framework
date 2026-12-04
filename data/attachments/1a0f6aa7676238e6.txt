@@ -1,0 +1,4 @@
+INFO     pytest_project.web:conftest.py:106 启动浏览器 browser=chrome headless=True
+INFO     pytest_project.web:base_page.py:32 点击元素 ('css selector', '[data-testid="user_toggle_status_btn_2"]')
+INFO     pytest_project.web:base_page.py:32 点击元素 ('css selector', '[data-testid="user_toggle_status_cancel_btn_2"]')
+INFO     pytest_project.web:conftest.py:122 浏览器已关闭

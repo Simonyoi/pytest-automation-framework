@@ -1,0 +1,2 @@
+INFO     pytest_project.api:base_api.py:38 请求 GET http://127.0.0.1:8001/api/v1/categories | params=None | json=None
+INFO     pytest_project.api:base_api.py:52 响应 [200] {"code":0,"message":"ok","data":[{"id":1,"name":"数码电子","parent_id":null,"sort":1,"children":[]},{"id":2,"name":"家居生活","parent_id":null,"sort":2,"children":[]},{"id":3,"name":"服饰箱包","parent_id":null,"sort":3,"children":[]}]}

@@ -1,0 +1,2 @@
+2026-12-04 10:00:41 [INFO] pytest_project.api - 请求 POST http://127.0.0.1:8001/api/v1/coupons | params=None | json={'code': 'BADFULL1', 'type': 'FULL_REDUCTION', 'threshold': 1000, 'value': 1000, 'expire_at': '2030-12-31T00:00:00+08:00'}
+2026-12-04 10:00:41 [INFO] pytest_project.api - 响应 [422] {"code":422,"message":"参数校验失败","data":{"errors":[{"loc":"body","msg":"Value error, 满减券面值必须小于使用门槛","type":"value_error"}]}}
