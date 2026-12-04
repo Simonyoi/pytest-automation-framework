@@ -1,53 +1,184 @@
-name: 自动化测试 CI
-
+name: CI
 
 on:
   push:
-    branches: [ main ]      # 推 main 就跑
-  pull_request:             # 提 PR 也跑
-  workflow_dispatch:        # 允许在网页上手动点按钮跑
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 30
-
-
     env:
-      WEB_HEADLESS: "true"
-      WEB_BROWSER: "edge"
-      REQRES_API_KEY: ${{ secrets.REQRES_API_KEY }}
-      PYTHONIOENCODING: "utf-8"
+      API_COVERAGE_MIN: "90"
 
     steps:
-
-      - name: 拉取代码
+      - name: Checkout
         uses: actions/checkout@v4
 
-
-      - name: 安装 Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
-      - name: 安装依赖
-        run: pip install -r requirements.txt
+      - name: Install framework dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
 
+      - name: Install demo backend dependencies
+        run: |
+          python -m venv demo_site/backend/.venv
+          demo_site/backend/.venv/bin/pip install --upgrade pip
+          demo_site/backend/.venv/bin/pip install -r demo_site/backend/requirements.txt
 
-      - name: 运行测试
-        run: python -m pytest -v
+      - name: Install frontend dependencies
+        run: npm install --prefix demo_site/frontend
 
+      - name: Start demo site
+        run: |
+          cd demo_site/backend
+          ENVIRONMENT=test ENABLE_TEST_API=true TEST_TOKEN=e2e-token \
+            DATABASE_URL=sqlite:///./ci.sqlite3 UPLOAD_DIR=./uploads \
+            nohup .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 \
+            > /tmp/backend.log 2>&1 &
+          cd ../frontend
+          VITE_PROXY_TARGET=http://127.0.0.1:8001 \
+            nohup npm run dev -- --port 5174 > /tmp/frontend.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:8001/api/v1/health > /dev/null && break
+            sleep 1
+          done
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:5174 > /dev/null && break
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:8001/api/v1/health > /dev/null
+          curl -sf http://127.0.0.1:5174 > /dev/null
 
-      - name: 上传测试产物
+      - name: Run tests
+        env:
+          AUTOTEST_API_BASE_URL: http://127.0.0.1:8001/api/v1
+          AUTOTEST_WEB_BASE_URL: http://127.0.0.1:5174
+          WEB_BROWSER: chrome
+          WEB_HEADLESS: "1"
+        run: |
+          mkdir -p reports
+          .venv/bin/python -m pytest -q --junitxml=reports/junit.xml
+
+      - name: API coverage summary
+        if: always()
+        run: |
+          if [ -f reports/api-coverage.md ]; then
+            cat reports/api-coverage.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload test artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: test-artifacts
           path: |
-            reports/html/
-            reports/allure_results/
-            logs/
+            reports/
             screenshots/
+            logs/
           if-no-files-found: ignore
+
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend test dependencies
+        run: |
+          python -m venv demo_site/backend/.venv
+          demo_site/backend/.venv/bin/pip install --upgrade pip
+          demo_site/backend/.venv/bin/pip install -r demo_site/backend/requirements.txt pytest-cov
+
+      - name: Run backend tests with coverage
+        run: |
+          mkdir -p reports
+          cd demo_site/backend
+          .venv/bin/python -m pytest --cov=app \
+            --cov-report=term-missing \
+            --cov-report=xml:../../reports/coverage.xml \
+            --cov-report=html:../../reports/coverage-html
+
+      - name: Coverage summary
+        if: always()
+        run: |
+          if [ -f reports/coverage.xml ]; then
+            python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import xml.etree.ElementTree as ET
+          root = ET.parse("reports/coverage.xml").getroot()
+          print(f"后端代码覆盖率: {float(root.get('line-rate')) * 100:.1f}%")
+          PY
+          fi
+
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: |
+            reports/coverage.xml
+            reports/coverage-html/
+          if-no-files-found: ignore
+
+  report:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download test artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: test-artifacts
+          path: .
+
+      - name: Install Allure
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y default-jre
+          curl -sSL -o /tmp/allure.tgz \
+            https://github.com/allure-framework/allure2/releases/download/2.32.0/allure-2.32.0.tgz
+          tar -xzf /tmp/allure.tgz -C /tmp
+
+      - name: Generate Allure report
+        run: |
+          /tmp/allure-2.32.0/bin/allure generate reports/allure_results \
+            -o reports/allure-report --clean
+
+      - name: Publish report
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: reports/allure-report
+

@@ -1,10 +1,4 @@
-"""读取 config.yaml 配置，提供全局单例 config 对象。
-
-用法：
-    from config.read_config import config
-    config.get("web", "base_url")
-    config.get("api", "base_url", default="xxx")
-"""
+"""读取 config.yaml，提供全局 config。"""
 import os
 
 import yaml

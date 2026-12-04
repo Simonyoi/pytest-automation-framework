@@ -1,25 +1,25 @@
-# Web UI 登录测试数据
-# smoke: true 的行进入冒烟集，只有正常主流程，负向用例不占冒烟时间
+# Web UI 登录数据（固定种子账号）
 login_cases:
-  - name: 登录成功
-    username: standard_user
-    password: secret_sauce
+  - name: 管理员登录成功
+    email: admin@test.com
+    password: Admin@123
     expect: success
     smoke: true
   - name: 密码错误
-    username: standard_user
-    password: wrong_password
+    email: admin@test.com
+    password: WrongPass1
     expect: error
-  - name: 账号被锁定
-    username: locked_out_user
-    password: secret_sauce
+    expect_msg: 邮箱或密码错误
+  - name: 禁用账号
+    email: disabled@test.com
+    password: Disabled@123
     expect: error
-  # 以下为补充的必填校验数据
-  - name: 用户名为空
-    username: ""
-    password: secret_sauce
-    expect: error
+    expect_msg: 账号已被禁用
+  - name: 邮箱为空
+    email: ""
+    password: Admin@123
+    expect: validation
   - name: 密码为空
-    username: standard_user
+    email: admin@test.com
     password: ""
-    expect: error
+    expect: validation

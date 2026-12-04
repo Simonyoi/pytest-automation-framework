@@ -1,0 +1,38 @@
+# 认证接口测试数据（对应固定种子账号）
+login_cases:
+  - name: 管理员登录
+    email: admin@test.com
+    password: Admin@123
+    expect_status: 200
+    expect_role: ADMIN
+    smoke: true
+  - name: 运营登录
+    email: operator@test.com
+    password: Operator@123
+    expect_status: 200
+    expect_role: OPERATOR
+  - name: 只读登录
+    email: viewer@test.com
+    password: Viewer@123
+    expect_status: 200
+    expect_role: VIEWER
+  - name: 密码错误
+    email: admin@test.com
+    password: WrongPass1
+    expect_status: 401
+    expect_msg: 邮箱或密码错误
+  - name: 禁用账号
+    email: disabled@test.com
+    password: Disabled@123
+    expect_status: 403
+    expect_msg: 账号已被禁用
+  - name: 邮箱格式非法
+    email: not-an-email
+    password: Admin@123
+    expect_status: 422
+    expect_field: body.email
+  - name: 空密码
+    email: admin@test.com
+    password: ""
+    expect_status: 422
+    expect_field: body.password

@@ -1,4 +1,4 @@
-"""读取 data/ 目录下的 yaml 测试数据（数据驱动用）"""
+"""读取 data/ 下的 yaml 文件。"""
 import os
 
 import yaml
@@ -12,6 +12,5 @@ def read_yaml(path):
 
 
 def get_test_data(rel_path):
-    """读取 data/ 目录下的 yaml 文件，如 get_test_data("api/login_data.yaml")"""
     full_path = os.path.join(BASE_DIR, "data", rel_path)
     return read_yaml(full_path)

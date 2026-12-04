@@ -1,0 +1,20 @@
+# 商品创建/编辑的字段级校验（category_id 等在用例里替换为真实 id）
+create_invalid_cases:
+  - name: 价格为 0
+    patch: {price: 0}
+    expect_field: body.price
+  - name: 价格为负
+    patch: {price: -1}
+    expect_field: body.price
+  - name: 库存为负
+    patch: {stock: -1}
+    expect_field: body.stock
+  - name: 库存非整数
+    patch: {stock: 1.5}
+    expect_field: body.stock
+  - name: SKU 非法
+    patch: {sku: "a b"}
+    expect_field: body.sku
+  - name: 名称含特殊字符
+    patch: {name: "坏<script>名称"}
+    expect_field: body.name
