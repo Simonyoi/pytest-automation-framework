@@ -34,18 +34,27 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install dependencies
+      - name: Install framework dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt -r demo_site/backend/requirements.txt
-          npm install --prefix demo_site/frontend
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+
+      - name: Install demo backend dependencies
+        run: |
+          python -m venv demo_site/backend/.venv
+          demo_site/backend/.venv/bin/pip install --upgrade pip
+          demo_site/backend/.venv/bin/pip install -r demo_site/backend/requirements.txt
+
+      - name: Install frontend dependencies
+        run: npm install --prefix demo_site/frontend
 
       - name: Start demo site
         run: |
           cd demo_site/backend
           ENVIRONMENT=test ENABLE_TEST_API=true TEST_TOKEN=e2e-token \
             DATABASE_URL=sqlite:///./ci.sqlite3 UPLOAD_DIR=./uploads \
-            nohup python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 \
+            nohup .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 \
             > /tmp/backend.log 2>&1 &
           cd ../frontend
           VITE_PROXY_TARGET=http://127.0.0.1:8001 \
@@ -69,7 +78,7 @@ jobs:
           WEB_HEADLESS: "1"
         run: |
           mkdir -p reports
-          python -m pytest -q --junitxml=reports/junit.xml
+          .venv/bin/python -m pytest -q --junitxml=reports/junit.xml
 
       - name: API coverage summary
         if: always()
@@ -104,14 +113,15 @@ jobs:
 
       - name: Install backend test dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install -r demo_site/backend/requirements.txt pytest-cov
+          python -m venv demo_site/backend/.venv
+          demo_site/backend/.venv/bin/pip install --upgrade pip
+          demo_site/backend/.venv/bin/pip install -r demo_site/backend/requirements.txt pytest-cov
 
       - name: Run backend tests with coverage
         run: |
           mkdir -p reports
           cd demo_site/backend
-          python -m pytest --cov=app \
+          .venv/bin/python -m pytest --cov=app \
             --cov-report=term-missing \
             --cov-report=xml:../../reports/coverage.xml \
             --cov-report=html:../../reports/coverage-html

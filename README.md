@@ -44,9 +44,16 @@
 需要 Python 3.11、Node 18+、Chrome 或 Edge。
 
 ```bash
+# 框架环境：pytest 9.2.0
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt -r demo_site/backend/requirements.txt
+pip install -r requirements.txt
+
+# 被测系统单独一个环境：它锁定 pytest 8.3.4，不能和框架装在一起
+python -m venv demo_site/backend/.venv
+demo_site/backend/.venv/bin/pip install -r demo_site/backend/requirements.txt
+# Windows: demo_site\backend\.venv\Scripts\pip install -r demo_site\backend\requirements.txt
+
 npm install --prefix demo_site/frontend
 ```
 
